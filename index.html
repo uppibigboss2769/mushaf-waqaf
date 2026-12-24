@@ -243,6 +243,28 @@ body{background:var(--paper);color:var(--ink);transition:background .3s}
 .abt{text-align:center;background:var(--p2);border:1px solid var(--edge);border-radius:14px;padding:14px 12px;margin:8px 0 12px}.abt b{display:block;font-size:16px}.abt span{display:block;font:400 25px/1.7 Amiri,serif;color:#4f4180}
 #ps{border:1px solid var(--gold);border-radius:16px;background:#fffdf6;color:var(--ink);padding:18px;max-width:min(420px,88vw);font-size:16px;line-height:1.6}#ps::backdrop{background:#2b2a4066}#ps ol,#psg ol{margin:8px 0;padding-inline-start:22px}#psg b,#ps b{display:inline!important;font-size:inherit}.err{color:#a03a60;font-size:13px;padding:2px 6px 0}
 .dlb{height:5px;border-radius:3px;background:var(--edge);overflow:hidden;margin:6px 0}.dlb i{display:block;height:100%;background:var(--sage);width:0}
+
+/* ---------- fills any screen ---------- */
+#cover{max-width:none;padding:0}#cv{max-width:none;margin:0}
+.art.D{aspect-ratio:auto;width:100%;height:calc(var(--vh,1vh)*100);background-size:100% 100%;border-radius:0;box-shadow:none}
+.art.D .ttl{position:absolute;inset:12.5% 17% 9%;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;transform:none}
+.art.D .ttl>*{margin-top:0;margin-bottom:0;flex:none}.art.D .md{width:calc(var(--c)*52)}
+.art.D .by{position:static;font-size:calc(var(--c)*2.75)}.art.D .by span{font-size:calc(var(--c)*4.1)}
+.art.D .cta{flex-wrap:wrap;gap:8px}.art.D .cta .btn{font-size:clamp(14px,calc(var(--c)*2.5),18px);min-height:max(42px,calc(var(--c)*6.6));border-radius:40px;padding:0 max(16px,calc(var(--c)*3.4))}.art.D .cta .alt{background:#fffdf6d9}
+.wide .art.D{background-image:none!important;background:#fffaf0}
+.wide .art.D::before{content:"";position:absolute;inset:0;border:var(--cb) solid transparent;border-image:url(frameD.webp) 280 stretch}
+.wide .art.D .ttl{inset:calc(var(--cb) + 8px) calc(var(--cb) + 12px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr repeat(6,auto) 1fr;column-gap:calc(var(--c)*3);row-gap:calc(var(--c)*1.5);justify-items:center;align-items:center}
+.wide .art.D .md{width:calc(var(--c)*68);max-width:100%;grid-column:1;grid-row:1/-1}
+.wide .art.D .ttl>:not(.md){grid-column:2}.wide .mt{grid-row:2}.wide .a1{grid-row:3}.wide .a2{grid-row:4}.wide .ttl .t2{grid-row:5}.wide .by{grid-row:6}.wide .cta{grid-row:7}
+.in,.duo .in,.duo.lebar .in{max-width:none;margin:0!important}.in{--b:inherit}
+.duo .in{padding:3px 5px 2px}.duo .even .in{padding:3px 5px 2px}
+.whole .in{padding:3px 5px 0;grid-template-rows:var(--hh) var(--fh) var(--nh) auto}.whole .even .in{padding:3px 5px 0}
+.whole .in>.hd{line-height:calc(var(--hh) - 3px);font-size:clamp(12px,calc(var(--hh)*.6),15px);height:var(--hh);overflow:hidden}.whole .in>.no{line-height:calc(var(--nh) - 3px);font-size:clamp(12px,calc(var(--nh)*.6),15px);height:var(--nh)}
+.whole .fr{margin:0;min-height:0!important;height:calc(var(--fh) - 3px);grid-template-rows:0 minmax(0,1fr) 0;justify-items:center}.whole .or{margin:0;min-height:0;max-height:0}
+.whole .bx{width:var(--tw);left:0;margin:0;align-self:center}
+.whole .lg{padding:4px 10px 14px;min-height:0!important;font-size:12.5px}
+.hd{padding:0 9px}
+@media(min-width:600px){#menu,#guide{max-width:none;padding-left:max(24px,3vw);padding-right:max(24px,3vw)}.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:28px}.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:28px}.gd>p,.gd>div,.gd>ul,.gd>ol{max-width:900px}}
 </style>
 </head>
 <body>
@@ -353,7 +375,7 @@ body{background:var(--paper);color:var(--ink);transition:background .3s}
 <script>
 {
 const $=i=>document.getElementById(i);
-$('cv').innerHTML=`<span class="art D" style="background-image:url(coverD.webp)"><span class="ttl"><span class="md" role="img" aria-label="Khat al-Quran al-Karim"><i></i><b></b></span><h1 class="mt">Mushaf Waqaf, Ibtida’ dan&nbsp;Tajwid</h1><span class="am a1" lang="ar" dir="rtl">مُصْحَفُ الْوَقْفِ وَالِابْتِدَاءِ وَالتَّجْوِيدِ</span><span class="am a2" lang="ar" dir="rtl">عَلَى طَرِيقَةِ تِلَاوَةِ الشَّيْخِ<br>مَحْمُودِ خَلِيلٍ الْحُصَرِيِّ</span><span class="t2">Mengikut cara bacaan Syeikh Mahmud Khalil al&#8209;Husari</span></span><span class="by">Disusun oleh<b>Muhammad Yusufi bin Yushaa</b><span lang="ms-Arab" dir="rtl">محمد يوسفي بن يوشع</span></span></span>`;
+$('cv').innerHTML=`<span class="art D" style="background-image:url(coverD.webp)"><span class="ttl"><span class="md" role="img" aria-label="Khat al-Quran al-Karim"><i></i><b></b></span><h1 class="mt">Mushaf Waqaf, Ibtida’ dan&nbsp;Tajwid</h1><span class="am a1" lang="ar" dir="rtl">مُصْحَفُ الْوَقْفِ وَالِابْتِدَاءِ وَالتَّجْوِيدِ</span><span class="am a2" lang="ar" dir="rtl">عَلَى طَرِيقَةِ تِلَاوَةِ الشَّيْخِ<br>مَحْمُودِ خَلِيلٍ الْحُصَرِيِّ</span><span class="t2">Mengikut cara bacaan Syeikh Mahmud Khalil al&#8209;Husari</span><span class="by">Disusun oleh<b>Muhammad Yusufi bin Yushaa</b><span lang="ms-Arab" dir="rtl">محمد يوسفي بن يوشع</span></span></span></span>`;document.querySelector('#cv .ttl').append(document.querySelector('.cta'));
 
 $('pl').innerHTML=[...document.querySelectorAll('#guide h2')].map((h,i)=>`<button data-g="${i+1}"><span class="n">${i+1}</span><span>${h.textContent.replace(/^\d+\.\s*/,'')}</span></button>`).join('');
 /* ---------- surah index in the menu ---------- */
@@ -412,8 +434,14 @@ function near(){const b=kn(cur);for(const d of DUO?[0,1,2,3,-1,-2]:[0,1,-1,2,-2]
 const face0=Promise.all([['sn','sn.woff2'],['bm','bm.woff2']].map(([n,u])=>{const f=new FontFace(n,`url(${u})`);document.fonts.add(f);return f.load().catch(()=>{});}));
 function build(){strip.innerHTML=P.map((g,i)=>`<div class="pg ${g.p%2?'':'even'}" data-i="${i}"></div>`).join('');els=P.map(()=>[]);if(!CSS.supports('font-palette','light'))rd.classList.add('nopal');}
 let rz,hold=-1,DUO=false;const kn=i=>DUO?i-i%2:i;   // kn: the right-hand page of the pair on show
-function size(){const W=innerWidth,H=innerHeight,r=document.documentElement.style;r.setProperty('--vh',H/100+'px');const c=$('cv').firstElementChild;if(c&&c.clientWidth)r.setProperty('--c',c.clientWidth/100+'px');
-  DUO=W>H&&W>=560;rd.classList.toggle('duo',DUO);const tall=DUO&&H>=560,w=tall?Math.min(W/2,(H-150)*.655):W/2;r.setProperty('--pw',w+'px');rd.classList.toggle('lebar',tall&&W/2-w>60);}
+/* the layout is worked out from the measured screen, never from a list of device models */
+function size(){const W=innerWidth,H=innerHeight,r=document.documentElement.style,px=(k,v)=>r.setProperty(k,Math.round(v*100)/100+'px');px('--vh',H/100);
+  // cover: portrait art fills an upright screen, the mushaf frame fills a wide or square one
+  const wide=W/H>.8;$('cover').classList.toggle('wide',wide);px('--c',wide?Math.min(H/92,W/158):Math.min(W,H*.5625)/100);px('--cb',Math.max(20,Math.min(W,H)*.058));
+  DUO=W>H&&W>=560;rd.classList.toggle('duo',DUO);
+  const w=DUO?W/2:W,b=Math.max(DUO?16:18,Math.min(38,w*(DUO?.036:.046))),big=Math.min(W,H)>=560&&!DUO,hh=big?25:DUO?21:23,fh=big?24:DUO?20:23,
+    full=(w-19-2*b)*1.05,fit=(H-hh-fh-9-2*b)/1.6175,whole=fit<full*1.1&&(fit/full>=.6||fit>=420);   // whole: the page is limited by height, so all 15 lines are shown at once
+  rd.classList.toggle('whole',whole);px('--b',whole?b:Math.max(20,Math.min(38,w*.056)));px('--tw',Math.min(fit,full));px('--fh',H-hh-fh-3);px('--hh',hh);px('--nh',fh);px('--pw',w);}
 function goPage(i){strip.scrollLeft+=strip.children[kn(i)].getBoundingClientRect().right-strip.getBoundingClientRect().right;setCur(i);}
 /* on a phone lying down each page keeps a readable size, so the two pages scroll up and down together */
 strip.addEventListener('scroll',e=>{const g=e.target.closest?.('.pg');if(!DUO||!g||g===strip)return;const i=+g.dataset.i,o=strip.children[i^1];if(o&&Math.abs(o.scrollTop-g.scrollTop)>1)o.scrollTop=g.scrollTop;},true);
@@ -695,7 +723,7 @@ if(APK||WEB){let nt;const say2=()=>{clearTimeout(nt);nt=setTimeout(()=>{const y=
   addEventListener('hashchange',()=>{if(location.hash==='#panduan')draw();});setTimeout(draw);}
 /* the installable web version: works offline, pages first, recordings on request */
 if(WEB){try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch{}
-  navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
+  {const sw=navigator.serviceWorker;if(sw?.controller){let once=0;sw.addEventListener('controllerchange',()=>{const go=()=>{if(!once&&au.paused){once=1;location.reload();}};go();au.addEventListener('pause',go);});}sw?.register('sw.js').then(r=>r.update()).catch(()=>{});}navigator.storage?.persist?.().catch(()=>{});
   const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let ev=null;
   const box=$('psg'),st=t=>{$('psx').innerHTML=t;$('ps').innerHTML=t+'<div class="acts"><button class="b2" data-x>Faham</button></div>';},pas=()=>{box.hidden=sa;$('mP').hidden=sa;
     $('psb').hidden=!ev;st((ios?'<b>Pasang pada iPhone atau iPad</b><ol><li>Buka pautan ini dalam <b>Safari</b>.</li><li>Tekan butang <b>Kongsi</b> (petak dengan anak panah ke atas).</li><li>Pilih <b>Tambah ke Skrin Utama</b>, kemudian <b>Tambah</b>.</li></ol>':ev?'<b>Pasang pada telefon ini</b><p>Ikonnya akan muncul di skrin telefon seperti aplikasi biasa.</p>':'<b>Pasang pada telefon Android</b><ol><li>Buka pautan ini dalam <b>Chrome</b>.</li><li>Tekan <b>⋮</b>, kemudian <b>Tambah pada skrin utama</b> atau <b>Pasang aplikasi</b>.</li></ol>')+(ios?'':'<p style="margin:10px 0">Tiada Chrome, contohnya pada Huawei? <a href="Mushaf-Waqaf.apk" download>Muat turun fail APK</a> (68 MB), kemudian buka fail itu untuk memasangnya.</p>'));};
