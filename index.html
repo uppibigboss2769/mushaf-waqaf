@@ -789,7 +789,7 @@ if(WEB){try{if(navigator.audioSession)navigator.audioSession.type='playback';}ca
   const loop=async()=>{pg=await have();row();if(pon)setTimeout(loop,1200);};$('dlp').onclick=()=>{if(pg<PG.length&&!pon){pages();loop();}};loop();if(sa&&!navigator.connection?.saveData)setTimeout(()=>{pages();loop();},6000);
 }
 /* updates: a bar inside the app on every device, and a phone notification where the system allows it */
-if(APK||WEB){const VER={"n": 5, "v": "1.4", "baharu": ["Tafsir Nur al-Ihsan (Nurul Ihsan) menggantikan tafsir sebelum ini: tekan butang Tafsir pada mana-mana halaman.", "Huraian surah al-Fatihah hingga az-Zumar sudah ada. Surah selebihnya menyusul."], "en": ["Tafsir Nur al-Ihsan (Nurul Ihsan), in Malay, replaces the earlier tafsir: tap Tafsir on any page.", "Surah al-Fatihah to az-Zumar are included. The remaining surahs will follow."]},LAMAN='https://uppibigboss2769.github.io/mushaf-waqaf/',izin=new URLSearchParams(location.search).get('izin');
+if(APK||WEB){const VER={"n": 6, "v": "1.5", "baharu": ["Pemberitahuan versi baharu lebih kerap diingatkan, sehingga aplikasi dikemas kini.", "Tafsir Nur al-Ihsan (Nurul Ihsan): surah al-Fatihah hingga az-Zumar, dalam butang Tafsir."], "en": ["Update alerts now remind you again until the app is updated.", "Tafsir Nur al-Ihsan (Nurul Ihsan), in Malay: surah al-Fatihah to az-Zumar, under the Tafsir button."]},LAMAN='https://uppibigboss2769.github.io/mushaf-waqaf/',QS=new URLSearchParams(location.search);let izin=QS.get('izin'),tekan=QS.has('baharu');
   const bar=document.createElement('div');bar.id='upb';bar.hidden=true;bar.setAttribute('role','status');document.body.append(bar);
   const tunjuk=(h,b)=>{bar.innerHTML=`<div>${h}</div><div class="acts">${b.map((x,i)=>`<button class="b2${i?' o':''}">${x[0]}</button>`).join('')}</div>`;[...bar.querySelectorAll('button')].forEach((e,i)=>e.onclick=b[i][1]);bar.hidden=false;},tutup=()=>{bar.hidden=true;};
   const senarai=L=>`<ul>${(L||[]).slice(0,4).map(x=>`<li>${esc(String(x))}</li>`).join('')}</ul>`;
@@ -798,22 +798,26 @@ if(APK||WEB){const VER={"n": 5, "v": "1.4", "baharu": ["Tafsir Nur al-Ihsan (Nur
     try{const r=await navigator.serviceWorker.getRegistration();if(!r)throw 0;await r.update();for(let i=0;i<240&&!r.waiting;i++){if(!r.installing&&i>8)break;await new Promise(f=>setTimeout(f,500));}
       if(!r.waiting)throw 0;r.waiting.postMessage('guna');setTimeout(()=>location.reload(),6000);}
     catch{tunjuk('<b>Belum berjaya · Update failed</b><p>Semak internet dan cuba lagi.</p>',[['Cuba lagi · Retry',()=>pasangBaharu(d)],['Nanti · Later',tutup]]);}};
-  let akhir=0,ada=null;const semak=async paksa=>{if(!paksa&&Date.now()-akhir<36e5)return;akhir=Date.now();let d;try{const r=await fetch((APK?LAMAN:'')+'versi.json',{cache:'no-store'});if(!r.ok)throw 0;d=await r.json();}catch{akhir=0;if(paksa)$('vrs').textContent='Tidak dapat menyemak. Semak internet.';return;}
+  let akhir=0,ada=null;const semak=async paksa=>{if(!paksa&&Date.now()-akhir<36e5)return;akhir=Date.now();let d;try{const r=await fetch((APK?LAMAN:'')+'versi.json',{cache:'no-store'});if(!r.ok)throw 0;d=await r.json();}catch{akhir=0;if(!paksa)setTimeout(()=>{if(!document.hidden&&!akhir)semak();},6e4);if(paksa)$('vrs').textContent='Tidak dapat menyemak. Semak internet.';return;}
     if(!(d.n>VER.n)){ada=null;if(paksa)$('vrs').textContent='Ini sudah versi terkini · Up to date';return;}
-    ada=d;if(!paksa){const [n,t]=(store('nanti')||'0 0').split(' ');if(+n===d.n&&Date.now()-t<864e5)return;}
+    ada=d;if(tekan)tekan=false;else if(!paksa){const [n,t]=(store('nanti')||'0 0').split(' ');if(+n===d.n&&Date.now()-t<864e5)return;}
     tunjuk(`<b>Versi baharu ${esc(String(d.v))} sudah ada · New update</b>${senarai(BHS==='en'&&d.en||d.baharu)}`,[['Kemas kini · Update',()=>pasangBaharu(d)],['Nanti · Later',()=>{store('nanti',d.n+' '+Date.now());tutup();}]]);};
   /* told once, after an update has gone in */
   const dulu=+(store('versi')||(store('akhir')?1:VER.n));store('versi',VER.n);
   /* phone notification: offered once, only where it can really work */
   const sa=APK||matchMedia('(display-mode: standalone)').matches;
-  const bolehBeri=async()=>{if(APK)return izin==='0';if(!sa||!('Notification' in window)||Notification.permission==='denied')return false;const r=await navigator.serviceWorker?.ready;return !!r?.periodicSync;};
-  const hidupkan=async()=>{tutup();store('beri','1');if(APK){location.href='mushaf:beri';return;}
-    if(await Notification.requestPermission()!=='granted')return;try{const r=await navigator.serviceWorker.ready;await r.periodicSync.register('versi',{minInterval:432e5});}catch{}lukis();};
-  const lukis=async()=>{const b=await bolehBeri().catch(()=>false),g=!APK&&'Notification' in window&&Notification.permission==='granted';$('vrn').hidden=!b||g&&store('beri')==='1';};
-  const tawar=async()=>{lukis();if(bar.hidden&&!store('beri')&&await bolehBeri().catch(()=>false)&&!(!APK&&Notification.permission==='granted'))tunjuk('<b>Mahu diberitahu apabila ada versi baharu? · Get update alerts?</b>',[['Ya · Yes',hidupkan],['Tidak · No',()=>{store('beri','0');tutup();}]]);};
+  const bolehBeri=async()=>{if(APK)return izin!=='1';if(!sa||!('Notification' in window)||Notification.permission==='denied')return false;const r=await navigator.serviceWorker?.ready;return !!r?.periodicSync;};
+  const hidupkan=async()=>{tutup();store('beri','1');store('tawar',VER.n);if(APK){location.href='mushaf:beri';return;}
+    if(await Notification.requestPermission()!=='granted')return;await daftar();lukis();};
+  /* the browser may drop a registration: renewed every time the app is opened */
+  const daftar=async()=>{if(APK||!('Notification' in window)||Notification.permission!=='granted')return;try{const r=await navigator.serviceWorker.ready;await r.periodicSync?.register('versi',{minInterval:432e5});}catch{}};
+  const lukis=async()=>{const b=await bolehBeri().catch(()=>false),g=!APK&&'Notification' in window&&Notification.permission==='granted';$('vrn').hidden=!b||g;};
+  /* the Android app reports here when the reader comes back from the permission box or the settings; a tapped alert always shows the update bar */
+  window.izinBaru=x=>{izin=String(x);if(izin==='1'&&bar.dataset.t){delete bar.dataset.t;tutup();}lukis();};window.dariBeri=()=>{tekan=true;akhir=0;semak();};navigator.serviceWorker?.addEventListener('message',e=>{if(e.data==='baharu')dariBeri();});
+  const tawar=async()=>{lukis();if(bar.hidden&&+store('tawar')!==VER.n&&await bolehBeri().catch(()=>false)&&!(!APK&&Notification.permission==='granted')){tunjuk('<b>Mahu diberitahu apabila ada versi baharu? · Get update alerts?</b>',[['Ya · Yes',hidupkan],['Tidak · No',()=>{store('beri','0');store('tawar',VER.n);tutup();}]]);bar.dataset.t='1';}};
   $('vrt').textContent='Versi '+VER.v;$('vrc').onclick=()=>{$('vrs').textContent='Menyemak…';semak(true);};$('vrn').onclick=hidupkan;
   if(dulu<VER.n)tunjuk(`<b>Sudah dikemas kini ke versi ${VER.v} · Updated</b>${senarai(BHS==='en'&&VER.en||VER.baharu)}`,[['Faham · OK',()=>{tutup();setTimeout(tawar,1500);}]]);else setTimeout(tawar,9000);
-  setTimeout(semak,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)semak();});setInterval(()=>{if(!document.hidden)semak();},216e5);lukis();
+  setTimeout(semak,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)semak();});addEventListener('online',()=>semak());setInterval(()=>{if(!document.hidden)semak();},216e5);lukis();daftar();
 }
 
 
