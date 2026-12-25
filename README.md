@@ -4,8 +4,8 @@ Disusun oleh Muhammad Yusufi bin Yushaa, dengan bantuan AI.
 
 **Buka dan pasang:** https://uppibigboss2769.github.io/mushaf-waqaf/
 
-- **Android:** buka pautan dalam Chrome dan tekan **Pasang**, atau muat turun [Mushaf-Waqaf.apk](Mushaf-Waqaf.apk).
-- **iPhone dan iPad:** buka pautan dalam Safari, tekan **Kongsi**, kemudian **Tambah ke Skrin Utama**.
+- **Android:** buka pautan dalam Chrome dan tekan **Pasang · Install**, atau muat turun [Mushaf-Waqaf.apk](Mushaf-Waqaf.apk).
+- **iPhone dan iPad:** buka pautan dalam Safari, tekan **Kongsi · Share**, kemudian **Tambah ke Skrin Utama · Add to Home Screen**.
 
 Tanda waqaf berwarna dikesan dengan komputer daripada rakaman Broadcast Syeikh Mahmud Khalil al-Husari. Ia belum disemak oleh guru bertauliah.
 

@@ -244,6 +244,8 @@ body{background:var(--paper);color:var(--ink);transition:background .3s}
 #ps{border:1px solid var(--gold);border-radius:16px;background:#fffdf6;color:var(--ink);padding:18px;max-width:min(420px,88vw);font-size:16px;line-height:1.6}#ps::backdrop{background:#2b2a4066}#ps ol,#psg ol{margin:8px 0;padding-inline-start:22px}#psg b,#ps b{display:inline!important;font-size:inherit}.err{color:#a03a60;font-size:13px;padding:2px 6px 0}
 .dlb{height:5px;border-radius:3px;background:var(--edge);overflow:hidden;margin:6px 0}.dlb i{display:block;height:100%;background:var(--sage);width:0}
 
+#upb{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(460px,calc(100vw - 20px));box-sizing:border-box;background:#fffdf6;color:#3f3a55;border:1px solid var(--gold);border-radius:16px;box-shadow:0 6px 26px #0004;padding:14px 16px;font-size:14px;line-height:1.5}#upb ul{margin:4px 0 0;padding-inline-start:18px}#upb p{margin:4px 0 0}#upb .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#upb .b2{background:var(--sage)}#upb .b2.o{background:transparent;color:#3f3a55}#upb[hidden]{display:none}
+.art.D .cta #mP{background:var(--sage);color:#fffdf6;border-color:var(--sage)}
 /* ---------- fills any screen ---------- */
 #cover{max-width:none;padding:0}#cv{max-width:none;margin:0}
 .art.D{aspect-ratio:auto;width:100%;height:calc(var(--vh,1vh)*100);background-size:100% 100%;border-radius:0;box-shadow:none}
@@ -255,7 +257,7 @@ body{background:var(--paper);color:var(--ink);transition:background .3s}
 .wide .art.D::before{content:"";position:absolute;inset:0;border:var(--cb) solid transparent;border-image:url(frameD.webp) 280 stretch}
 .wide .art.D .ttl{inset:calc(var(--cb) + 8px) calc(var(--cb) + 12px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr repeat(6,auto) 1fr;column-gap:calc(var(--c)*3);row-gap:calc(var(--c)*1.5);justify-items:center;align-items:center}
 .wide .art.D .md{width:calc(var(--c)*68);max-width:100%;grid-column:1;grid-row:1/-1}
-.wide .art.D .ttl>:not(.md){grid-column:2}.wide .mt{grid-row:2}.wide .a1{grid-row:3}.wide .a2{grid-row:4}.wide .ttl .t2{grid-row:5}.wide .by{grid-row:6}.wide .cta{grid-row:7}
+.wide .art.D .ttl>:not(.md){grid-column:2}.wide .mt{grid-row:2}.wide .a1{grid-row:3}.wide .a2{grid-row:4}.wide .ttl .t2{grid-row:5}.art.D .cta .btn{white-space:nowrap}.wide .art.D .cta{gap:6px}.wide .art.D .cta .btn{font-size:clamp(12.5px,calc(var(--c)*2.5),18px);min-height:max(38px,calc(var(--c)*6.6));padding:0 max(10px,calc(var(--c)*2.8))}.wide .by{grid-row:6}.wide .cta{grid-row:7}
 .in,.duo .in,.duo.lebar .in{max-width:none;margin:0!important}.in{--b:inherit}
 .duo .in{padding:3px 5px 2px}.duo .even .in{padding:3px 5px 2px}
 .whole .in{padding:3px 5px 0;grid-template-rows:var(--hh) var(--fh) var(--nh) auto}.whole .even .in{padding:3px 5px 0}
@@ -271,7 +273,7 @@ body{background:var(--paper);color:var(--ink);transition:background .3s}
 <!-- ================= COVER ================= -->
 <section id="cover" hidden>
   <div id="cv"></div>
-  <div class="cta"><button class="btn" id="open">Buka mushaf</button><button class="btn alt" id="mO">Menu</button><button class="btn alt" id="mP" hidden>Pasang</button></div>
+  <div class="cta"><button class="btn" id="open">Buka mushaf</button><button class="btn alt" id="mO">Menu</button><button class="btn alt" id="mP" hidden>Pasang · Install</button></div>
 </section>
 
 <!-- ================= MENU ================= -->
@@ -323,9 +325,10 @@ body{background:var(--paper);color:var(--ink);transition:background .3s}
   <p>Tidak. Contohnya surah al-Hajj ayat 58:</p>
   <ul><li><b>Broadcast:</b> satu hentian di tengah ayat, tanpa mengulang.</li><li><b>Muallim:</b> dua hentian, dan sekali beliau mengulang.</li></ul>
   <p>Sebab itu warna dalam aplikasi ini mengikut Broadcast sahaja, walaupun tuan mendengar bacaan yang lain.</p>
-  <div id="psg" class="abt" hidden style="text-align:start"><div id="psx"></div><button class="b2" id="psb" hidden>Pasang</button></div>
+  <div id="psg" class="abt" hidden style="text-align:start"><div id="psx"></div><button class="b2" id="psb" hidden>Pasang · Install</button></div>
   <h2>10. Tentang aplikasi</h2>
   <div class="abt">Disusun oleh<b>Muhammad Yusufi bin Yushaa</b><span lang="ms-Arab" dir="rtl">دسوسون اوليه محمد يوسفي بن يوشع</span></div>
+  <div class="abt" id="vr"><b id="vrt"></b><div class="acts" style="justify-content:center;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b2 o" id="vrc">Semak versi baharu · Check for update</button><button class="b2" id="vrn" hidden>Hidupkan pemberitahuan · Turn on alerts</button></div><span id="vrs" role="status" style="font:inherit;font-size:13px"></span></div>
   <p><b>Teks ayat:</b> Mushaf Madinah klasik, khat Uthman Taha, 604 halaman. Hurufnya ialah fon rasmi Kompleks Raja Fahd bagi Percetakan al-Quran, Madinah. Kedudukan setiap huruf dipadankan dengan imej halaman aplikasi Quran Android.</p>
   <p><b>Riwayat:</b> Hafs daripada ‘Asim.</p>
   <p><b>Bacaan:</b> Syeikh Mahmud Khalil al-Husari, empat rakaman, daripada QuranicAudio.com. Bunyi latar dan gema dikurangkan semasa dimainkan.</p>
@@ -725,8 +728,8 @@ if(APK||WEB){let nt;const say2=()=>{clearTimeout(nt);nt=setTimeout(()=>{const y=
 if(WEB){try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch{}
   {const sw=navigator.serviceWorker;if(sw?.controller){let once=0;sw.addEventListener('controllerchange',()=>{const go=()=>{if(!once&&au.paused){once=1;location.reload();}};go();au.addEventListener('pause',go);});}sw?.register('sw.js').then(r=>r.update()).catch(()=>{});}navigator.storage?.persist?.().catch(()=>{});
   const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let ev=null;
-  const box=$('psg'),st=t=>{$('psx').innerHTML=t;$('ps').innerHTML=t+'<div class="acts"><button class="b2" data-x>Faham</button></div>';},pas=()=>{box.hidden=sa;$('mP').hidden=sa;
-    $('psb').hidden=!ev;st((ios?'<b>Pasang pada iPhone atau iPad</b><ol><li>Buka pautan ini dalam <b>Safari</b>.</li><li>Tekan butang <b>Kongsi</b> (petak dengan anak panah ke atas).</li><li>Pilih <b>Tambah ke Skrin Utama</b>, kemudian <b>Tambah</b>.</li></ol>':ev?'<b>Pasang pada telefon ini</b><p>Ikonnya akan muncul di skrin telefon seperti aplikasi biasa.</p>':'<b>Pasang pada telefon Android</b><ol><li>Buka pautan ini dalam <b>Chrome</b>.</li><li>Tekan <b>⋮</b>, kemudian <b>Tambah pada skrin utama</b> atau <b>Pasang aplikasi</b>.</li></ol>')+(ios?'':'<p style="margin:10px 0">Tiada Chrome, contohnya pada Huawei? <a href="Mushaf-Waqaf.apk" download>Muat turun fail APK</a> (68 MB), kemudian buka fail itu untuk memasangnya.</p>'));};
+  const box=$('psg'),st=t=>{$('psx').innerHTML=t;$('ps').innerHTML=t+'<div class="acts"><button class="b2" data-x>Faham · OK</button></div>';},pas=()=>{box.hidden=sa;$('mP').hidden=sa;
+    $('psb').hidden=!ev;st((/FBA[NV]|Instagram/.test(navigator.userAgent)?'<p style="margin:0 0 8px">Pautan ini terbuka di dalam Facebook. Tekan <b>⋯</b> atau <b>⋮</b>, kemudian <b>Buka dalam pelayar · Open in browser</b>.</p>':'')+(ios?'<b>Pasang · Install (iPhone, iPad)</b><ol><li>Buka pautan ini dalam <b>Safari</b>.</li><li>Tekan <b>Kongsi · Share</b> (petak dengan anak panah ke atas).</li><li>Pilih <b>Tambah ke Skrin Utama · Add to Home Screen</b>, kemudian <b>Tambah · Add</b>.</li></ol>':ev?'<b>Pasang · Install</b><p>Ikonnya akan muncul di skrin telefon seperti aplikasi biasa.</p>':'<b>Pasang · Install (Android)</b><ol><li>Buka pautan ini dalam <b>Chrome</b>.</li><li>Tekan <b>⋮</b>, kemudian <b>Pasang aplikasi · Install app</b> atau <b>Tambah pada skrin utama · Add to Home screen</b>.</li></ol>')+(ios?'':'<p style="margin:10px 0">Tiada Chrome, contohnya pada Huawei? <a href="Mushaf-Waqaf.apk" download>Muat turun APK · Download APK</a> (68 MB), kemudian buka fail itu dan tekan <b>Pasang · Install</b>.</p>'));};
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;pas();});addEventListener('appinstalled',()=>{ev=null;box.hidden=true;$('mP').hidden=true;$('ps').close();});
   const ask=async()=>{ev.prompt();await ev.userChoice;ev=null;pas();};
   $('psb').onclick=ask;$('mP').onclick=()=>ev?ask():$('ps').showModal();$('ps').onclick=e=>{if(e.target===$('ps')||e.target.closest('[data-x]'))$('ps').close();};pas();
@@ -741,6 +744,33 @@ if(WEB){try{if(navigator.audioSession)navigator.audioSession.type='playback';}ca
     const o={};for(const k in QN){const n=await list(k);o[k]=[n,Math.round(n/114*{b:1.67e9,m:1.23e9,l:2.74e9,j:3.57e9}[k]),!!ON[k]];}const e=await navigator.storage?.estimate?.().catch(()=>0);o.free=e?e.quota-e.usage:0;pg=await have();o.pg=pg;return o;};
   $('dll').before(Object.assign(document.createElement('div'),{id:'dlp'}));const row=()=>{$('dlp').innerHTML=`<div class="si"><button data-pg><b>604 halaman mushaf</b><small>${pg===PG.length?'Siap disimpan. Mushaf boleh dibaca tanpa internet.':pon?`Sedang menyimpan · ${Math.round(pg/PG.length*100)}%`:`Tekan untuk simpan · 72 MB${pg?` · ${Math.round(pg/PG.length*100)}% sudah ada`:''}`}</small>${pg&&pg<PG.length?`<span class="dlb"><i style="width:${pg/PG.length*100}%"></i></span>`:''}</button></div>`;};
   const loop=async()=>{pg=await have();row();if(pon)setTimeout(loop,1200);};$('dlp').onclick=()=>{if(pg<PG.length&&!pon){pages();loop();}};loop();if(sa&&!navigator.connection?.saveData)setTimeout(()=>{pages();loop();},6000);
+}
+/* updates: a bar inside the app on every device, and a phone notification where the system allows it */
+if(APK||WEB){const VER={"n": 3, "v": "1.2", "baharu": ["Pemberitahuan apabila ada versi baharu.", "Butang pemasangan dalam bahasa Melayu dan Inggeris.", "Paparan penuh pada setiap saiz skrin."]},LAMAN='https://uppibigboss2769.github.io/mushaf-waqaf/',izin=new URLSearchParams(location.search).get('izin');
+  const bar=document.createElement('div');bar.id='upb';bar.hidden=true;bar.setAttribute('role','status');document.body.append(bar);
+  const tunjuk=(h,b)=>{bar.innerHTML=`<div>${h}</div><div class="acts">${b.map((x,i)=>`<button class="b2${i?' o':''}">${x[0]}</button>`).join('')}</div>`;[...bar.querySelectorAll('button')].forEach((e,i)=>e.onclick=b[i][1]);bar.hidden=false;},tutup=()=>{bar.hidden=true;};
+  const senarai=L=>`<ul>${(L||[]).slice(0,4).map(x=>`<li>${esc(String(x))}</li>`).join('')}</ul>`;
+  const pasangBaharu=async d=>{if(APK){location.href=LAMAN+'Mushaf-Waqaf.apk';tunjuk('<b>Memuat turun · Downloading</b><p>Selepas siap, buka fail itu dan tekan <b>Kemas kini (Update)</b>. Simpanan bacaan kekal.</p>',[['Faham · OK',tutup]]);return;}
+    au.pause();bar.innerHTML='<div><b>Sedang mengemas kini · Updating…</b></div>';
+    try{const r=await navigator.serviceWorker.getRegistration();if(!r)throw 0;await r.update();for(let i=0;i<240&&!r.waiting;i++){if(!r.installing&&i>8)break;await new Promise(f=>setTimeout(f,500));}
+      if(!r.waiting)throw 0;r.waiting.postMessage('guna');setTimeout(()=>location.reload(),6000);}
+    catch{tunjuk('<b>Belum berjaya · Update failed</b><p>Semak internet dan cuba lagi.</p>',[['Cuba lagi · Retry',()=>pasangBaharu(d)],['Nanti · Later',tutup]]);}};
+  let akhir=0,ada=null;const semak=async paksa=>{if(!paksa&&Date.now()-akhir<36e5)return;akhir=Date.now();let d;try{const r=await fetch((APK?LAMAN:'')+'versi.json',{cache:'no-store'});if(!r.ok)throw 0;d=await r.json();}catch{akhir=0;if(paksa)$('vrs').textContent='Tidak dapat menyemak. Semak internet.';return;}
+    if(!(d.n>VER.n)){ada=null;if(paksa)$('vrs').textContent='Ini sudah versi terkini · Up to date';return;}
+    ada=d;if(!paksa){const [n,t]=(store('nanti')||'0 0').split(' ');if(+n===d.n&&Date.now()-t<864e5)return;}
+    tunjuk(`<b>Versi baharu ${esc(String(d.v))} sudah ada · New update</b>${senarai(d.baharu)}`,[['Kemas kini · Update',()=>pasangBaharu(d)],['Nanti · Later',()=>{store('nanti',d.n+' '+Date.now());tutup();}]]);};
+  /* told once, after an update has gone in */
+  const dulu=+(store('versi')||(store('akhir')?1:VER.n));store('versi',VER.n);
+  /* phone notification: offered once, only where it can really work */
+  const sa=APK||matchMedia('(display-mode: standalone)').matches;
+  const bolehBeri=async()=>{if(APK)return izin==='0';if(!sa||!('Notification' in window)||Notification.permission==='denied')return false;const r=await navigator.serviceWorker?.ready;return !!r?.periodicSync;};
+  const hidupkan=async()=>{tutup();store('beri','1');if(APK){location.href='mushaf:beri';return;}
+    if(await Notification.requestPermission()!=='granted')return;try{const r=await navigator.serviceWorker.ready;await r.periodicSync.register('versi',{minInterval:432e5});}catch{}lukis();};
+  const lukis=async()=>{const b=await bolehBeri().catch(()=>false),g=!APK&&'Notification' in window&&Notification.permission==='granted';$('vrn').hidden=!b||g&&store('beri')==='1';};
+  const tawar=async()=>{lukis();if(bar.hidden&&!store('beri')&&await bolehBeri().catch(()=>false)&&!(!APK&&Notification.permission==='granted'))tunjuk('<b>Mahu diberitahu apabila ada versi baharu? · Get update alerts?</b>',[['Ya · Yes',hidupkan],['Tidak · No',()=>{store('beri','0');tutup();}]]);};
+  $('vrt').textContent='Versi '+VER.v;$('vrc').onclick=()=>{$('vrs').textContent='Menyemak…';semak(true);};$('vrn').onclick=hidupkan;
+  if(dulu<VER.n)tunjuk(`<b>Sudah dikemas kini ke versi ${VER.v} · Updated</b>${senarai(VER.baharu)}`,[['Faham · OK',()=>{tutup();setTimeout(tawar,1500);}]]);else setTimeout(tawar,9000);
+  setTimeout(semak,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)semak();});setInterval(()=>{if(!document.hidden)semak();},216e5);lukis();
 }
 
 
