@@ -1,5 +1,5 @@
 // offline copy of the app; recordings are streamed unless the reader saved them
-const V='app-0358ff5f7a2e',N=6,SHELL=["au/xb.mp3", "au/xj.mp3", "au/xl.mp3", "au/xm.mp3", "bersih.js", "bm.woff2", "contoh2.mp3", "coverD.webp", "frameD.webp", "h/0.woff2", "h/1.woff2", "h/2.woff2", "h/3.woff2", "h/4.woff2", "h/5.woff2", "h/6.woff2", "h/7.woff2", "h/8.woff2", "h/9.woff2", "headD.webp", "i180.png", "i192.png", "i512.png", "idx.json", "im512.png", "index.html", "khat.png", "manifest.webmanifest", "ornd.webp", "ring.webp", "sn.woff2", "tafsir-ni.json"];
+const V='app-fcc3ec045ec7',N=7,SHELL=["au/xb.mp3", "au/xj.mp3", "au/xl.mp3", "au/xm.mp3", "bersih.js", "bm.woff2", "contoh2.mp3", "coverD.webp", "frameD.webp", "h/0.woff2", "h/1.woff2", "h/2.woff2", "h/3.woff2", "h/4.woff2", "h/5.woff2", "h/6.woff2", "h/7.woff2", "h/8.woff2", "h/9.woff2", "headD.webp", "i180.png", "i192.png", "i512.png", "idx.json", "im512.png", "index.html", "khat.png", "manifest.webmanifest", "ornd.webp", "ring.webp", "sn.woff2", "tafsir-ni.json"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(async()=>{for(const k of await caches.keys())if(k.startsWith('app-')&&k!==V&&!await (await caches.open(k)).match('_n'))return self.skipWaiting();}).then(async()=>(await caches.open(V)).put('_n',new Response(''+N)))));   // copies older than the update bar move over at once; later ones wait for the reader
 self.addEventListener('message',e=>{if(e.data==='guna')self.skipWaiting();});
 async function beri(){const r=await fetch('versi.json',{cache:'no-store'}),d=await r.json();if(!(d.n>N))return;const c=await caches.open('beri'),k=await c.match('n'),[a,t]=k?(await k.text()).split(' '):[0,0];if(+a>=d.n&&Date.now()-(t||0)<2592e5)return;   // told again every three days until updated
@@ -14,7 +14,7 @@ async function audio(rq){ // saved recording, cut to the asked range
 }
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
   if(u.host==='download.quranicaudio.com'){e.respondWith(audio(e.request));return;}
-  if(u.origin!==location.origin||/\.apk$|\/versi\.json$/.test(u.pathname))return;
+  if(u.origin!==location.origin||/\.apk$|\/(versi\.json|masuk\.html|privasi\.html)$/.test(u.pathname))return;
   if(e.request.headers.has('range')){e.respondWith((async()=>{const r=await caches.match(u.pathname);if(!r)return fetch(e.request);const b=await r.blob(),m=/bytes=(\d+)-(\d*)/.exec(e.request.headers.get('range'))||[0,0,''],z=m[2]?Math.min(+m[2],b.size-1):b.size-1;return new Response(b.slice(+m[1],z+1),{status:206,headers:{'Content-Type':r.headers.get('Content-Type')||'audio/mpeg','Content-Range':`bytes ${+m[1]}-${z}/${b.size}`,'Accept-Ranges':'bytes','Content-Length':z+1-m[1]}});})());return;}
   e.respondWith((async()=>{const p=e.request.mode==='navigate'?new URL('index.html',self.registration.scope).href:u.origin+u.pathname,h=await caches.match(p);if(h)return h;const r=await fetch(e.request);if(r.ok&&/\/(f|d|t)\/[^/]+$/.test(u.pathname)){const c=r.clone();caches.open('halaman').then(x=>x.put(p,c));}return r;})());
 });
