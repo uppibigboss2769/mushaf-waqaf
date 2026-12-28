@@ -8,10 +8,11 @@ if(st.startsWith('w.')){let m=null;try{m=JSON.parse(localStorage.getItem('awan-m
   if(m&&m.st===st){localStorage.setItem('awan-tiket',h);location.replace('./#menu-simpanan');return;}
   kata('Sila buka semula aplikasi Mushaf Waqaf dan log masuk sekali lagi. · Please open the app and sign in again.','./');return;}
 if(!st.startsWith('a.')){location.replace('./');return;}
-if(!tok){kata('Log masuk dibatalkan. · Sign-in cancelled.','mushafwaqaf://masuk');return;}
+const sk=(st.split('.')[3]==='p'?'pelitamuslim':'mushafwaqaf')+'://masuk';
+if(!tok){kata('Log masuk dibatalkan. · Sign-in cancelled.',sk);return;}
 try{const E=new TextEncoder(),un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),B=u=>{let s='';for(const x of new Uint8Array(u))s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');},C={name:'ECDH',namedCurve:'P-256'},pub=await crypto.subtle.importKey('raw',un(st.split('.')[2]),C,false,[]),k=await crypto.subtle.generateKey(C,true,['deriveKey']),s=await crypto.subtle.deriveKey({name:'ECDH',public:pub},k.privateKey,{name:'AES-GCM',length:256},false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:E.encode(st)},s,E.encode(tok)),
-  u='mushafwaqaf://masuk?e='+[B(await crypto.subtle.exportKey('raw',k.publicKey)),B(iv),B(c)].join('.');
+  u=sk+'?e='+[B(await crypto.subtle.exportKey('raw',k.publicKey)),B(iv),B(c)].join('.');
   kata('Log masuk diterima. Tekan butang ini untuk kembali. · Signed in. Tap to go back.',u);location.href=u;}
-catch{kata('Belum berjaya. Buka semula aplikasi dan cuba lagi. · Please try again from the app.','mushafwaqaf://masuk');}
+catch{kata('Belum berjaya. Buka semula aplikasi dan cuba lagi. · Please try again from the app.',sk);}
 })();
 </script></body></html>
