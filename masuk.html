@@ -4,11 +4,14 @@
 <script>
 (async()=>{const t=document.getElementById('t'),b=document.getElementById('b'),h=location.hash.slice(1),q=new URLSearchParams(h),st=q.get('state')||'',tok=q.get('id_token');history.replaceState(null,'',location.pathname);
 const kata=(s,u)=>{t.textContent=s;if(u){b.href=u;b.hidden=false;}};
+if(st.startsWith('w.')&&st.split('.')[2]==='p'){let m=null;try{m=JSON.parse(localStorage.getItem('pl-mula'));}catch{}
+  if(m&&m.st===st){localStorage.setItem('pl-tiket',h);location.replace('../waktu-kiblat/#akaun');return;}
+  kata('Sila buka semula Pelita Muslim dan log masuk sekali lagi. · Please open the app and sign in again.','../waktu-kiblat/');return;}
 if(st.startsWith('w.')){let m=null;try{m=JSON.parse(localStorage.getItem('awan-mula'));}catch{}
   if(m&&m.st===st){localStorage.setItem('awan-tiket',h);location.replace('./#menu-simpanan');return;}
   kata('Sila buka semula aplikasi Mushaf Waqaf dan log masuk sekali lagi. · Please open the app and sign in again.','./');return;}
 if(!st.startsWith('a.')){location.replace('./');return;}
-const sk=(st.split('.')[3]==='p'?'pelitamuslim':'mushafwaqaf')+'://masuk';
+const sk=({p:'pelitamuslim',u:'pelitautama',s:'pelitaplus'}[st.split('.')[3]]||'mushafwaqaf')+'://masuk';
 if(!tok){kata('Log masuk dibatalkan. · Sign-in cancelled.',sk);return;}
 try{const E=new TextEncoder(),un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),B=u=>{let s='';for(const x of new Uint8Array(u))s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');},C={name:'ECDH',namedCurve:'P-256'},pub=await crypto.subtle.importKey('raw',un(st.split('.')[2]),C,false,[]),k=await crypto.subtle.generateKey(C,true,['deriveKey']),s=await crypto.subtle.deriveKey({name:'ECDH',public:pub},k.privateKey,{name:'AES-GCM',length:256},false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:E.encode(st)},s,E.encode(tok)),
   u=sk+'?e='+[B(await crypto.subtle.exportKey('raw',k.publicKey)),B(iv),B(c)].join('.');
