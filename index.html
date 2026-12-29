@@ -791,7 +791,7 @@ $('mB').addEventListener('click',()=>location.hash=mf);$('mR').addEventListener(
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(t)location.replace('#'+(t==='surah'?'menu':'menu-'+t));});
 document.querySelector('.tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:2}[e.key];if(!d)return;const T=[...e.currentTarget.children],n=T[(T.indexOf(document.activeElement)+d)%3];n.focus();n.click();});
 $('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gt=+b.dataset.g;location.hash='panduan';}});
-addEventListener('hashchange',show);if(PL){const x=()=>{try{au.pause();}catch{}if(APK)location.href='mushaf:tutup';else{try{sessionStorage.removeItem('pelita');}catch{}location.href='../waktu-kiblat/';}};for(const i of ['plk','plb']){$(i).hidden=false;$(i).onclick=x;}}
+addEventListener('hashchange',show);if(PL){const x=()=>{try{au.pause();}catch{}if(APK)location.href='mushaf:tutup';else{try{sessionStorage.removeItem('pelita');}catch{}let u='';try{u=localStorage.getItem('pm_laman')||'';}catch{}location.href=/^\.\.\/waktu-kiblat\/\w+\/$/.test(u)?u:'../waktu-kiblat/';}};for(const i of ['plk','plb']){$(i).hidden=false;$(i).onclick=x;}}
 $('ls').addEventListener('click',()=>{off();location.hash='p'+store('akhir');});
 $('gj').addEventListener('change',e=>{if(e.target.value){off();location.hash='p'+e.target.value;e.target.value='';}});
 $('go').addEventListener('submit',e=>{e.preventDefault();const p=Math.round(+$('gp').value);if(p>=1&&p<=604){off();$('gp').value='';location.hash='p'+p;}else{$('gp').focus();$('gp').select();}});
