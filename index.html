@@ -864,7 +864,7 @@ if(WEB){try{if(navigator.audioSession)navigator.audioSession.type='playback';}ca
   const loop=async()=>{pg=await have();row();if(pon)setTimeout(loop,1200);};$('dlp').onclick=()=>{if(pg<PG.length&&!pon){pages();loop();}};loop();if(sa&&!navigator.connection?.saveData)setTimeout(()=>{pages();loop();},6000);
 }
 /* updates: a bar inside the app on every device, and a phone notification where the system allows it */
-if(APK||WEB){const VER={"n": 12, "v": "1.10", "baharu": ["Intro pembukaan baharu: kulit mushaf terbuka dari kanan. Sentuh skrin untuk melangkaunya."], "en": ["A new opening: the cover opens from the right, like a printed mushaf. Tap to skip it."]},LAMAN='https://uppibigboss2769.github.io/mushaf-waqaf/',QS=new URLSearchParams(location.search);let izin=QS.get('izin'),tekan=QS.has('baharu');
+if(APK||WEB){const VER={"n": 14, "v": "1.12", "baharu": ["Butang Kemas kini kini berfungsi semula. Sebelum ini ia berulang-ulang meminta cuba lagi walaupun aplikasi sudah terkini."], "en": ["The Update button works again. It used to keep asking you to retry even when the app was already up to date."]},LAMAN='https://uppibigboss2769.github.io/mushaf-waqaf/',QS=new URLSearchParams(location.search);let izin=QS.get('izin'),tekan=QS.has('baharu');
   const bar=document.createElement('div');bar.id='upb';bar.hidden=true;bar.setAttribute('role','status');document.body.append(bar);
   const tunjuk=(h,b)=>{bar.innerHTML=`<div>${h}</div><div class="acts">${b.map((x,i)=>`<button class="b2${i?' o':''}">${x[0]}</button>`).join('')}</div>`;[...bar.querySelectorAll('button')].forEach((e,i)=>e.onclick=b[i][1]);bar.hidden=false;},tutup=()=>{bar.hidden=true;};
   const senarai=L=>`<ul>${(L||[]).slice(0,4).map(x=>`<li>${esc(String(x))}</li>`).join('')}</ul>`;
@@ -872,8 +872,10 @@ if(APK||WEB){const VER={"n": 12, "v": "1.10", "baharu": ["Intro pembukaan baharu
       window.modul=(k,x)=>{if(k==='maju'){const e=$('mjp');if(e)e.textContent=x+'%';}else if(k==='siap')location.reload();else tunjuk(k==='asli'?'<b>Kemas kini Pelita Muslim dahulu · Update Pelita Muslim first</b><p>Versi al-Quran ini memerlukan Pelita Muslim yang lebih baharu.</p>':'<b>Belum berjaya · Update failed</b><p>Semak internet dan cuba lagi.</p>',k==='asli'?[['Faham · OK',tutup]]:[['Cuba lagi · Retry',()=>pasangBaharu(d)],['Nanti · Later',tutup]]);};location.href='mushaf:kemas';return;}
     if(APK){location.href=LAMAN+'Mushaf-Waqaf.apk';tunjuk('<b>Memuat turun · Downloading</b><p>Selepas siap, buka fail itu dan tekan <b>Kemas kini (Update)</b>. Simpanan bacaan kekal.</p>',[['Faham · OK',tutup]]);return;}
     au.pause();bar.innerHTML='<div><b>Sedang mengemas kini · Updating…</b></div>';
-    try{const r=await navigator.serviceWorker.getRegistration();if(!r)throw 0;await r.update();for(let i=0;i<240&&!r.waiting;i++){if(!r.installing&&i>8)break;await new Promise(f=>setTimeout(f,500));}
-      if(!r.waiting)throw 0;r.waiting.postMessage('guna');setTimeout(()=>location.reload(),6000);}
+    try{if(!(await fetch('versi.json',{cache:'no-store'})).ok)throw 0;const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update().catch(()=>{});for(let i=0;r&&i<240&&!r.waiting;i++){if(!r.installing&&i>8)break;await new Promise(f=>setTimeout(f,500));}
+      if(r?.waiting){r.waiting.postMessage('guna');setTimeout(()=>location.reload(),6000);return;}
+      /* nothing is waiting: fetch the app afresh; saved readings, pages and recordings are kept */
+      if(!(await fetch('index.html?s='+Date.now(),{cache:'no-store'})).ok)throw 0;await r?.unregister();for(const k of await caches.keys())if(k.startsWith('app-'))await caches.delete(k);location.reload();}
     catch{tunjuk('<b>Belum berjaya · Update failed</b><p>Semak internet dan cuba lagi.</p>',[['Cuba lagi · Retry',()=>pasangBaharu(d)],['Nanti · Later',tutup]]);}};
   let akhir=0,ada=null;const semak=async paksa=>{if(!paksa&&Date.now()-akhir<36e5)return;akhir=Date.now();let d;try{const r=await fetch((APK?LAMAN:'')+(APK&&PL?'modul.json':'versi.json'),{cache:'no-store'});if(!r.ok)throw 0;d=await r.json();}catch{akhir=0;if(!paksa)setTimeout(()=>{if(!document.hidden&&!akhir)semak();},6e4);if(paksa)$('vrs').textContent='Tidak dapat menyemak. Semak internet.';return;}
     if(!(d.n>VER.n)){ada=null;if(paksa)$('vrs').textContent='Ini sudah versi terkini · Up to date';return;}
