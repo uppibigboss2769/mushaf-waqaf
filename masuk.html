@@ -4,6 +4,7 @@
 <script>
 (async()=>{const t=document.getElementById('t'),b=document.getElementById('b'),h=location.hash.slice(1),q=new URLSearchParams(h),st=q.get('state')||'',tok=q.get('id_token');history.replaceState(null,'',location.pathname);
 const kata=(s,u)=>{t.textContent=s;if(u){b.href=u;b.hidden=false;}};
+/*pindah*/if(st.startsWith('w.')&&st.split('.')[3]==='n'){location.replace('https://pelitamuslim.github.io/mushaf-waqaf/masuk.html#'+h);return;}/*habis*/
 if(st.startsWith('w.')&&st.split('.')[2]==='p'){let m=null;try{m=JSON.parse(localStorage.getItem('pl-mula'));}catch{}
   if(m&&m.st===st){localStorage.setItem('pl-tiket',h);location.replace('../waktu-kiblat/#akaun');return;}
   kata('Sila buka semula Pelita Muslim dan log masuk sekali lagi. · Please open the app and sign in again.','../waktu-kiblat/');return;}
